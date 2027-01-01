@@ -24,6 +24,11 @@ $roleBadgeText = match ($roleKey) {
     'executive' => 'Guidance Executive',
     default     => 'Student',
 };
+$consoleIcon = match ($roleKey) {
+    'admin'     => 'shield',
+    'executive' => 'briefcase',
+    default     => 'graduation-cap',
+};
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -34,7 +39,7 @@ $roleBadgeText = match ($roleKey) {
   <meta name="csrf-token" content="<?= sb_e(sb_csrf_token()) ?>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
   <link rel="stylesheet" href="../assets/css/responsive.css" />
@@ -47,7 +52,7 @@ $roleBadgeText = match ($roleKey) {
       <button type="button" class="sb-sidebar-toggle" id="sbSidebarToggle" aria-label="Toggle sidebar" aria-expanded="false">
         <i data-lucide="menu" aria-hidden="true"></i>
       </button>
-      <a href="../index.html" class="sb-topbar-brand">
+      <a href="../index.php" class="sb-topbar-brand">
         <span class="sb-tricolour-bar" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>Sangharsh Battalion</span>
       </a>
@@ -79,9 +84,13 @@ $roleBadgeText = match ($roleKey) {
         <?php endforeach; ?>
       </nav>
       <div class="sb-sidebar-foot">
-        <a href="../index.html" class="sb-side-link">
+        <a href="../index.php" class="sb-side-link">
           <i data-lucide="home" aria-hidden="true"></i>
           <span>Public Website</span>
+        </a>
+        <a href="../logout.php" class="sb-side-link">
+          <i data-lucide="log-out" aria-hidden="true"></i>
+          <span>Sign Out</span>
         </a>
       </div>
     </aside>
@@ -90,9 +99,14 @@ $roleBadgeText = match ($roleKey) {
     <!-- Main Role Workspace -->
     <main class="sb-workspace">
       <header class="sb-cmd-banner">
-        <div>
-          <p class="sb-mono sb-cmd-eyebrow"><?= sb_e($consoleLabel) ?> &middot; <?= sb_e($roleBadgeText) ?></p>
-          <h1 class="sb-cmd-title"><?= sb_e($pageTitle) ?></h1>
+        <div class="sb-cmd-identity">
+          <span class="sb-cmd-emblem" aria-hidden="true">
+            <i data-lucide="<?= sb_e($consoleIcon) ?>" aria-hidden="true"></i>
+          </span>
+          <div>
+            <p class="sb-mono sb-cmd-eyebrow"><?= sb_e($consoleLabel) ?> &middot; <?= sb_e($roleBadgeText) ?></p>
+            <h1 class="sb-cmd-title"><?= sb_e($pageTitle) ?></h1>
+          </div>
         </div>
         <div class="sb-cmd-actions">
           <button type="button" class="sb-btn sb-btn-outline sb-btn-sm" data-sb-refresh>

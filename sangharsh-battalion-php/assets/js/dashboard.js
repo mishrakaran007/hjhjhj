@@ -132,7 +132,7 @@
       } catch (e) {
         // Redirect even if already logged out
       }
-      window.location.href = '../login.html';
+      window.location.href = '../login.php?reason=signed_out';
     });
   }
 

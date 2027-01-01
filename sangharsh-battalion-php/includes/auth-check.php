@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/role-check.php';
 
 /**
  * Enforce authenticated session & exact server-side role authorization on PHP pages.
@@ -9,7 +10,7 @@ require_once __DIR__ . '/functions.php';
 function sb_require_page_role(array $allowedRoles): array {
     $user = sb_current_user();
     if (!$user) {
-        header('Location: ../login.html?next=auth');
+        header('Location: ../login.php?next=auth');
         exit;
     }
 
@@ -21,7 +22,7 @@ function sb_require_page_role(array $allowedRoles): array {
         if (!$fresh || $fresh['status'] !== 'active') {
             $_SESSION = [];
             session_destroy();
-            header('Location: ../login.html?reason=inactive');
+            header('Location: ../login.php?reason=inactive');
             exit;
         }
         $_SESSION['user'] = [
@@ -34,17 +35,11 @@ function sb_require_page_role(array $allowedRoles): array {
         $user = $_SESSION['user'];
     } catch (Throwable) {
         http_response_code(503);
-        echo '<!DOCTYPE html><html><body style="font-family:sans-serif;padding:40px;background:#f3f0e8;color:#171c19;"><h2>Database connection unavailable</h2><p>Ensure MySQL is running and <code>database/sangharsh_battalion.sql</code> has been imported.</p><a href="../login.html">Return to Login</a></body></html>';
+        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Database Unavailable</title><link rel="stylesheet" href="../assets/css/style.css"></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#f3f0e8;color:#171c19;"><div class="sb-card" style="max-width:520px;border-top:3px solid #b69a61;"><p class="sb-mono sb-card-code">HTTP 503 &middot; MySQL Connection</p><h2 style="margin:0.4rem 0;font-family:\'Oswald\',sans-serif;">Database connection unavailable</h2><p>Ensure MySQL is running and <code>database/sangharsh_battalion.sql</code> has been imported via phpMyAdmin.</p><a class="sb-btn sb-btn-dark" href="../login.php">Return to Sign In</a></div></body></html>';
         exit;
     }
 
-    if (!in_array((string)$user['role'], $allowedRoles, true)) {
-        http_response_code(403);
-        $target = sb_role_dashboard((string)$user['role']);
-        echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Access Restricted</title><link rel="stylesheet" href="../assets/css/style.css"></head><body style="padding:4rem 1.5rem;background:#f3f0e8;"><div style="max-width:520px;margin:0 auto;border:1px solid #b69a61;background:#fff;padding:2rem;"><h1>Access Restricted (403)</h1><p>Your account role (<strong>' . sb_e($user['role']) . '</strong>) does not have permission to open this workspace.</p><a class="sb-btn sb-btn-dark" href="' . sb_e($target) . '">Go to My Dashboard</a></div></body></html>';
-        exit;
-    }
-
+    sb_assert_page_role($user, $allowedRoles);
     return $user;
 }
 
@@ -77,9 +72,6 @@ function sb_require_api_role(array $allowedRoles): array {
         sb_json(['error' => 'Database connection error.'], 503);
     }
 
-    if (!in_array((string)$user['role'], $allowedRoles, true)) {
-        sb_json(['error' => 'Forbidden: insufficient role permissions.'], 403);
-    }
-
+    sb_assert_api_role($user, $allowedRoles);
     return $user;
 }

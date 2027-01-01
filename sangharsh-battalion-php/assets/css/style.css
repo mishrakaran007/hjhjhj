@@ -19,9 +19,9 @@
   --sb-muted: #54574d;
   --sb-muted-grey: #9ca59a;
 
-  --font-display: "Oswald", "Arial Narrow", sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Oswald", "Noto Sans Devanagari", "Noto Sans Gujarati", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Gujarati", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -1366,4 +1366,126 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   ORIGINAL HERO PHOTO, TRACK CARDS & LEGACY SECTION
+   ========================================================= */
+
+.sb-hero-photo {
+  background: #141816;
+}
+
+.sb-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  opacity: 0.42;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sb-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 75% 30%, rgba(52, 69, 47, 0.35), transparent 56%),
+    linear-gradient(110deg, rgba(20, 24, 22, 0.94) 0%, rgba(24, 37, 30, 0.84) 52%, rgba(24, 37, 30, 0.56) 100%);
+}
+
+.sb-three-layer {
+  z-index: 1;
+}
+
+.sb-track-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-track-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sb-border);
+  background: var(--sb-army-dark);
+}
+
+.sb-track-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 520ms var(--sb-ease-out);
+}
+
+.sb-track-card:hover .sb-track-img {
+  transform: scale(1.05);
+}
+
+.sb-track-body {
+  padding: 1.45rem 1.5rem 1.65rem;
+}
+
+.sb-section-paper {
+  background: var(--sb-paper);
+  border-top: 1px solid var(--sb-border);
+  border-bottom: 1px solid var(--sb-border);
+}
+
+.sb-ten-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem 1.25rem;
+}
+
+.sb-ten-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #e3ded2;
+  font-size: 0.9rem;
+  color: var(--sb-charcoal);
+}
+
+.sb-ten-list li span {
+  font-size: 0.72rem;
+  color: var(--sb-gold);
+  flex-shrink: 0;
+}
+
+.sb-legacy-frame {
+  border: 1px solid var(--sb-gold);
+  background: var(--sb-army-dark);
+  overflow: hidden;
+}
+
+.sb-legacy-frame img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .sb-ten-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-track-img {
+    transition: none !important;
+  }
+}
+
 

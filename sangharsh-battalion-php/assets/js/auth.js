@@ -27,6 +27,8 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get('reason') === 'inactive') {
       showNotice(notice, 'Your session expired or your account is inactive. Please sign in again.', true);
+    } else if (params.get('reason') === 'signed_out') {
+      showNotice(notice, 'You have signed out safely.', false);
     } else if (params.get('next') === 'auth') {
       showNotice(notice, 'Please sign in to access your role dashboard.', false);
     } else if (params.get('registered') === '1') {
