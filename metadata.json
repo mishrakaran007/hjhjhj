@@ -1,0 +1,6 @@
+{
+  "name": "Sangharsh Battalion",
+  "description": "A complete Indian Army preparation companion featuring personalized onboarding, heritage archives, recruitment track guides, curated PDF and video libraries, daily progress analytics, and content management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

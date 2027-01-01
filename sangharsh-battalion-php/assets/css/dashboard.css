@@ -1,0 +1,291 @@
+/* =====================================================================
+   SANGHARSH BATTALION — Role-Based Dashboard Stylesheet
+   Dedicated layouts for Student, Executive, and Admin consoles
+   ===================================================================== */
+
+.sb-dash-body {
+  margin: 0;
+  background: #f3f0e8;
+  color: #171c19;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.sb-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rem;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  background: #18251e;
+  border-bottom: 1px solid rgba(182, 154, 97, 0.35);
+  color: #f3f0e8;
+}
+
+.sb-topbar-left,
+.sb-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sb-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f3f0e8;
+}
+
+.sb-topbar-user {
+  font-size: 0.82rem;
+  color: #d6c7a5;
+  white-space: nowrap;
+}
+
+.sb-role-pill {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid rgba(182, 154, 97, 0.6);
+  background: rgba(23, 28, 25, 0.7);
+  color: #b69a61;
+}
+
+.sb-role-student { border-color: #74836a; color: #d6d3c9; }
+.sb-role-executive { border-color: #d6c7a5; color: #d6c7a5; }
+.sb-role-admin { border-color: #b69a61; color: #b69a61; }
+
+.sb-sidebar-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #435344;
+  color: #f3f0e8;
+  padding: 0.4rem;
+  cursor: pointer;
+}
+
+.sb-shell {
+  display: flex;
+  padding-top: 4rem;
+  min-height: 100vh;
+}
+
+.sb-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background: #18251e;
+  color: #f3f0e8;
+  border-right: 1px solid rgba(67, 83, 68, 0.65);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 4rem;
+  height: calc(100vh - 4rem);
+  overflow-y: auto;
+  z-index: 60;
+}
+
+.sb-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 28, 25, 0.55);
+  z-index: 55;
+}
+
+.sb-sidebar-head {
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid rgba(67, 83, 68, 0.55);
+}
+
+.sb-sidebar-eyebrow {
+  margin: 0;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: #b69a61;
+}
+
+.sb-sidebar-title {
+  margin: 0.3rem 0 0;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.sb-sidebar-email {
+  margin: 0.3rem 0 0;
+  font-size: 0.74rem;
+  color: #9ca59a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-sidebar-nav {
+  flex: 1;
+  padding: 0.9rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sb-sidebar-foot {
+  padding: 0.75rem 0.65rem 1.15rem;
+  border-top: 1px solid rgba(67, 83, 68, 0.55);
+}
+
+.sb-side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #d6d3c9;
+  border-left: 2px solid transparent;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.sb-side-link svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #b4b9b0;
+  flex-shrink: 0;
+}
+
+.sb-side-link:hover,
+.sb-side-link.is-active {
+  background: #1f3327;
+  color: #f3f0e8;
+  border-left-color: #b69a61;
+  transform: translateX(3px);
+}
+
+.sb-side-link.is-active svg {
+  color: #b69a61;
+}
+
+.sb-workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 1.75rem 2rem 3.5rem;
+}
+
+.sb-cmd-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.45rem 1.75rem;
+  margin-bottom: 1.5rem;
+  color: #f3f0e8;
+  border: 1px solid rgba(67, 83, 68, 0.8);
+  border-bottom: 2px solid rgba(182, 154, 97, 0.85);
+  background:
+    repeating-linear-gradient(-45deg, rgba(182, 154, 97, 0.04) 0, rgba(182, 154, 97, 0.04) 1px, transparent 1px, transparent 14px),
+    linear-gradient(108deg, #151a17 0%, #18251e 55%, #1f3327 100%);
+}
+
+.sb-cmd-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: #d6c7a5;
+  text-transform: uppercase;
+}
+
+.sb-cmd-title {
+  margin: 0.3rem 0 0;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.sb-btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.76rem;
+}
+
+.sb-toast {
+  margin-bottom: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #74836a;
+  background: #eef2ea;
+  color: #1f3327;
+  font-size: 0.86rem;
+}
+
+.sb-toast.is-error {
+  border-color: #b94b45;
+  background: #fbf2f2;
+  color: #7a2323;
+}
+
+.sb-panel {
+  background: #fff;
+  border: 1px solid #d3cdbd;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.sb-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid #ece8de;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.sb-panel-head h2,
+.sb-panel-head h3 {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.sb-chart-box {
+  position: relative;
+  height: 260px;
+  width: 100%;
+}
+
+.sb-empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #6b6d61;
+  font-size: 0.9rem;
+}
+
+.sb-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid #d3cdbd;
+  background: #faf9f5;
+  padding: 0.65rem 0.85rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sb-quiz-option:hover {
+  border-color: #b69a61;
+}
